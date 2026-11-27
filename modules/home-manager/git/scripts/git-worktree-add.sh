@@ -17,8 +17,9 @@ git-worktree-add() {
 	if git rev-parse --verify "$branch" >/dev/null 2>&1; then
 		git worktree add "$@" "$worktree_path" "$branch" || return 1
 	else
+		git fetch --all --quiet || echo "Warning: fetch failed, using local remote refs" >&2
 		local remote_matches
-		remote_matches=$(git branch -r --format='%(refname:short)' | grep -E "/$branch$")
+		remote_matches=$(git branch -r --format='%(refname:short)' | grep -E "^[^/]+/$branch$")
 		local match_count
 		match_count=$(echo "$remote_matches" | grep -c . 2>/dev/null || true)
 		if [ "$match_count" -eq 1 ]; then
