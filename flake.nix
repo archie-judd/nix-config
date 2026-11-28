@@ -17,7 +17,7 @@
 
     neovim-config.url = "github:archie-judd/neovim-config?ref=refs/heads/main";
 
-    agent-sandbox-nix.url = "github:archie-judd/agent-sandbox.nix?ref=refs/tags/v5.10.0";
+    agent-sandbox-nix.url = "github:archie-judd/agent-sandbox.nix?ref=refs/tags/v5.13.2";
 
     bbc-to-spotify.url = "github:archie-judd/bbc-to-spotify?ref=refs/tags/v0.0.8";
 
