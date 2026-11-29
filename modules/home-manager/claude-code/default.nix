@@ -9,21 +9,22 @@
 }:
 let
   neovim = inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.nvim-minimal;
-  claude_config_dir = "$HOME/.claude";
   agent-sandbox = inputs.agent-sandbox-nix.lib.${pkgs.stdenv.hostPlatform.system};
   readSecret = name: "$(${pkgs.coreutils}/bin/cat $SOPS_DECRYPTED_DIR/${name})";
   accounts = {
     work = {
       claudeSecretName = "claude-code-oauth-token-work";
       githubSecretName = "github-pat-work";
+      claudeConfigDir = "$HOME/.claude";
     };
     personal = {
       claudeSecretName = "claude-code-oauth-token-personal";
       githubSecretName = "github-read-token-personal";
+      claudeConfigDir = "$HOME/.claude-personal";
     };
   };
   defaultAccount = if isWork then accounts.work else accounts.personal;
-  configDirNames = [ ".claude" ] ++ lib.optional isWork ".claude-personal";
+  configDirNames = lib.optional isWork ".claude" ++ [ ".claude-personal" ];
   mkClaudeSandbox =
     {
       outName,
@@ -35,13 +36,7 @@ let
       pkg = pkgs-unstable.claude-code;
       binName = "claude";
       outName = outName;
-      allowedPackages = agent-sandbox.commonTools ++ [
-        neovim
-        pkgs.gh
-        pkgs.curl
-        (pkgs.python3.withPackages (ps: with ps; [ pymupdf4llm ]))
-        pkgs.poppler
-      ];
+      allowedPackages = agent-sandbox.commonTools ++ [ neovim ];
       rwDirs = [ configDir ];
       roFiles = [ "$HOME/.config/git/config" ];
       env = {
@@ -78,20 +73,18 @@ let
         ];
       };
     };
-  claude-sandboxed = mkClaudeSandbox (
-    defaultAccount
-    // {
-      outName = "claude-sandboxed";
-      configDir = claude_config_dir;
-    }
-  );
-  claude-sandboxed-personal = mkClaudeSandbox (
-    accounts.personal
-    // {
-      outName = "claude-sandboxed-personal";
-      configDir = "$HOME/.claude-personal";
-    }
-  );
+  claude-sandboxed = mkClaudeSandbox {
+    outName = "claude-sandboxed";
+    configDir = defaultAccount.claudeConfigDir;
+    claudeSecretName = defaultAccount.claudeSecretName;
+    githubSecretName = defaultAccount.githubSecretName;
+  };
+  claude-sandboxed-personal = mkClaudeSandbox {
+    outName = "claude-sandboxed-personal";
+    configDir = "$HOME/.claude-personal";
+    claudeSecretName = accounts.personal.claudeSecretName;
+    githubSecretName = accounts.personal.githubSecretName;
+  };
 in
 {
   home.packages = [
@@ -99,7 +92,7 @@ in
     claude-sandboxed
   ]
   ++ lib.optional isWork claude-sandboxed-personal;
-  home.sessionVariables.CLAUDE_CONFIG_DIR = claude_config_dir;
+  home.sessionVariables.CLAUDE_CONFIG_DIR = defaultAccount.claudeConfigDir;
 
   # write the file - don't symlink it, so claude can edit it if needed
   home.activation.claudeSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] (

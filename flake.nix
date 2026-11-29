@@ -36,9 +36,6 @@
       overlays = import ./overlays.nix;
     in
     {
-
-      lib.mkClaudeSandbox = import ./modules/common/claude-sandbox.nix;
-
       nixosConfigurations = {
         thinkpad-x1 = import ./hosts/thinkpad-x1 {
           inputs = inputs;
