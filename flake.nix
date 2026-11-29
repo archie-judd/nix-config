@@ -17,7 +17,7 @@
 
     neovim-config.url = "github:archie-judd/neovim-config?ref=refs/heads/main";
 
-    agent-sandbox-nix.url = "github:archie-judd/agent-sandbox.nix?ref=refs/tags/v5.13.2";
+    agent-sandbox-nix.url = "github:archie-judd/agent-sandbox.nix?ref=refs/tags/v5.14.1";
 
     bbc-to-spotify.url = "github:archie-judd/bbc-to-spotify?ref=refs/tags/v0.0.8";
 
@@ -36,6 +36,8 @@
       overlays = import ./overlays.nix;
     in
     {
+
+      lib.mkClaudeSandbox = import ./modules/common/claude-sandbox.nix;
 
       nixosConfigurations = {
         thinkpad-x1 = import ./hosts/thinkpad-x1 {
