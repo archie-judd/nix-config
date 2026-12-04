@@ -28,6 +28,8 @@
 
     handy.url = "github:cjpais/Handy?ref=refs/tags/v0.10.0";
 
+    pi.url = "github:earendil-works/pi?ref=refs/tags/v1.8.0";
+
   };
 
   outputs =

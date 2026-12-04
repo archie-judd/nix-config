@@ -33,6 +33,7 @@
     ../../modules/home-manager/git
     ../../modules/home-manager/sops/personal.nix
     ../../modules/home-manager/claude-code
+    ../../modules/home-manager/pi
     ../../modules/home-manager/bash.nix
     ../../modules/home-manager/direnv.nix
     ../../modules/home-manager/fzf.nix

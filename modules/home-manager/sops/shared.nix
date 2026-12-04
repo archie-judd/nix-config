@@ -35,6 +35,12 @@
       claude-code-oauth-token-personal = {
         sopsFile = ./secrets-shared.yaml;
       };
+      opencode-api-key = {
+        sopsFile = ./secrets-shared.yaml;
+      };
+      openrouter-api-key = {
+        sopsFile = ./secrets-shared.yaml;
+      };
     };
     templates."nix-access-tokens" = {
       content = ''

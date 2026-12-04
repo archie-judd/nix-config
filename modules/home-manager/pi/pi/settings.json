@@ -1,0 +1,12 @@
+{
+  "defaultProvider": "openrouter",
+  "defaultModel": "amazon/ergo-1.0",
+  "hideThinkingBlock": true,
+  "editorPaddingX": 1,
+  "theme": "catppuccin-mocha",
+  "packages": [
+    "npm:@jadelclemens/pi-vim@1.8.1",
+    "npm:catppuccin-pi@0.1.0",
+    "npm:pi-quiet-tool-calls"
+  ]
+}
