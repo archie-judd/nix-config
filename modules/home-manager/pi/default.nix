@@ -3,6 +3,7 @@
   config,
   pkgs,
   inputs,
+  isWork,
   ...
 }:
 let
@@ -25,17 +26,20 @@ let
     allowedPackages = agent-sandbox.commonTools ++ [ neovim ];
     rwDirs = [ "$HOME/.pi" ];
     roFiles = [ "$HOME/.config/git/config" ];
+    maskedDirs = lib.optional (!isWork) "$HOME/vaults";
     env = {
       EDITOR = "nvim";
       COLORTERM = "truecolor";
       PI_CLIPBOARD_OSC52 = "1";
+      PI_SEARCH_MODEL = "\${PI_SEARCH_MODEL:-anthropic/claude-haiku-latest}";
     };
     injectedCredentials = {
       OPENROUTER_API_KEY = {
         secret = readSecret "openrouter-api-key";
         placeholder = "dummy";
         hosts."openrouter.ai" = {
-          scheme = "bearer";
+          scheme = "header";
+          header = "x-api-key";
         };
       };
     };
@@ -64,8 +68,8 @@ in
   '';
   home.file.".pi/agent/AGENTS.md".source = ../claude-code/claude/CLAUDE.md;
   home.file.".pi/agent/APPEND_SYSTEM.md".source = piAppendSystem;
-  home.file.".pi/agent/extensions/openrouter-web-search.ts" = {
-    source = ./pi/extensions/openrouter-web-search.ts;
+  home.file.".pi/agent/extensions/zdr-search.ts" = {
+    source = ./pi/extensions/zdr-search.ts;
     force = true;
   };
   home.file.".pi/agent/keybindings.json".source = ./pi/keybindings.json;

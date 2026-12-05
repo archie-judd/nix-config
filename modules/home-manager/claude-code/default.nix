@@ -39,6 +39,7 @@ let
       allowedPackages = agent-sandbox.commonTools ++ [ neovim ];
       rwDirs = [ configDir ];
       roFiles = [ "$HOME/.config/git/config" ];
+      maskedDirs = lib.optional (!isWork) "$HOME/vaults";
       env = {
         EDITOR = "nvim";
         COLORTERM = "truecolor";
