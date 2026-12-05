@@ -5,16 +5,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1796462309,
-        "narHash": "sha256-Ta9ZwMxACttXY18T4f/mDokhzd9Uqi7Rcnm6giuJe9M=",
+        "lastModified": 1796492823,
+        "narHash": "sha256-Lw68BmnhI9+qqhohmwOlTja20uI/PoSiHPs7VNVWhco=",
         "owner": "archie-judd",
         "repo": "agent-sandbox.nix",
-        "rev": "459c8073e99486d65f0541ba03256b9320940404",
+        "rev": "f3278506827620d44f56e97bc03052b45c0c3a11",
         "type": "github"
       },
       "original": {
         "owner": "archie-judd",
-        "ref": "refs/tags/v6.0.4",
+        "ref": "refs/tags/v6.0.5",
         "repo": "agent-sandbox.nix",
         "type": "github"
       }
