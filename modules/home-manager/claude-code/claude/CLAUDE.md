@@ -87,6 +87,11 @@ change, not discover them embedded in a large diff afterward.
 
 ## Conventions
 
+### Web search
+
+In Pi, use `or_web_search` for web searches unless I explicitly ask for
+`web_search`.
+
 ### Naming
 
 I decide the names of anything meaningful and persistent: new types, interfaces,

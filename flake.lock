@@ -5,16 +5,16 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1795962944,
-        "narHash": "sha256-/vpTr5aMdV3G9ihbD7ENPUlcOHFOFJJSt3nfoG2iLy0=",
+        "lastModified": 1796462309,
+        "narHash": "sha256-Ta9ZwMxACttXY18T4f/mDokhzd9Uqi7Rcnm6giuJe9M=",
         "owner": "archie-judd",
         "repo": "agent-sandbox.nix",
-        "rev": "d42ecebfb86d34286e66a72788decdb577d9a567",
+        "rev": "459c8073e99486d65f0541ba03256b9320940404",
         "type": "github"
       },
       "original": {
         "owner": "archie-judd",
-        "ref": "refs/tags/v5.14.1",
+        "ref": "refs/tags/v6.0.4",
         "repo": "agent-sandbox.nix",
         "type": "github"
       }
@@ -490,11 +490,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1796214477,
-        "narHash": "sha256-3bA0YD6HvigPzB3zsjIM2Q7KxflxFDV/+CqQG3n7F08=",
+        "lastModified": 1796369363,
+        "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "02c2b5b48355961ddce5bb2b7d5dd1a56449ed65",
+        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
         "type": "github"
       },
       "original": {
