@@ -11,7 +11,8 @@
     "npm:pi-quiet-tool-calls",
     "npm:openrouter-statusbar",
     "git:github.com/vvv850/pi-pretty-codeblocks",
-    "npm:@notrico/pi-fold"
+    "npm:@notrico/pi-fold",
+    "npm:pi-model-costs"
   ],
   "lastChangelogVersion": "1.8.0"
 }
