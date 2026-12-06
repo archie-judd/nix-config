@@ -31,20 +31,31 @@ let
       EDITOR = "nvim";
       COLORTERM = "truecolor";
       PI_CLIPBOARD_OSC52 = "1";
-      PI_SEARCH_MODEL = "\${PI_SEARCH_MODEL:-anthropic/claude-haiku-latest}";
+      PI_SEARCH_MODEL = "\${PI_SEARCH_MODEL:-~anthropic/claude-haiku-latest}";
     };
     injectedCredentials = {
       OPENROUTER_API_KEY = {
         secret = readSecret "openrouter-api-key";
         placeholder = "dummy";
-        hosts."openrouter.ai" = {
-          scheme = "header";
-          header = "x-api-key";
+        hosts."openrouter.ai" = [
+          {
+            scheme = "header";
+            header = "x-api-key";
+          }
+          { scheme = "bearer"; }
+        ];
+      };
+      GH_TOKEN = {
+        secret = readSecret "github-read-token-personal";
+        placeholder = "dummy";
+        hosts."api.githubcopilot.com" = {
+          scheme = "bearer";
         };
       };
     };
     allowedDomains = {
       "openrouter.ai" = "*";
+      "api.githubcopilot.com/mcp/readonly" = "*";
       "models.dev" = [
         "GET"
         "HEAD"
@@ -65,12 +76,19 @@ in
 
   home.activation.piSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run install -Dm644 ${./pi/settings.json} "${config.home.homeDirectory}/.pi/agent/settings.json"
+    run install -Dm644 ${./pi/mcp.json} "${config.home.homeDirectory}/.pi/agent/mcp.json"
   '';
-  home.file.".pi/agent/AGENTS.md".source = ../claude-code/claude/CLAUDE.md;
-  home.file.".pi/agent/APPEND_SYSTEM.md".source = piAppendSystem;
-  home.file.".pi/agent/extensions/zdr-search.ts" = {
-    source = ./pi/extensions/zdr-search.ts;
-    force = true;
+  home.file = {
+    ".pi/agent/AGENTS.md".source = ../claude-code/claude/CLAUDE.md;
+    ".pi/agent/APPEND_SYSTEM.md".source = piAppendSystem;
+    ".pi/agent/extensions/zdr-search.ts" = {
+      source = ./pi/extensions/zdr-search.ts;
+      force = true;
+    };
+    ".pi/agent/models.json" = {
+      source = ./pi/models.json;
+      force = true;
+    };
+    ".pi/agent/keybindings.json".source = ./pi/keybindings.json;
   };
-  home.file.".pi/agent/keybindings.json".source = ./pi/keybindings.json;
 }

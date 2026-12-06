@@ -6,10 +6,12 @@
   "editorPaddingX": 1,
   "theme": "catppuccin-mocha",
   "packages": [
-    "npm:@jadelclemens/pi-vim@1.8.1",
+    "npm:pi-vim",
     "npm:catppuccin-pi@0.1.0",
     "npm:pi-quiet-tool-calls",
     "npm:openrouter-statusbar",
-    "git:github.com/vvv850/pi-pretty-codeblocks"
-  ]
+    "git:github.com/vvv850/pi-pretty-codeblocks",
+    "npm:@notrico/pi-fold"
+  ],
+  "lastChangelogVersion": "1.8.0"
 }

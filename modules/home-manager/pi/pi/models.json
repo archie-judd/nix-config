@@ -1,0 +1,9 @@
+{
+  "providers": {
+    "openrouter": {
+      "compat": {
+        "supportsStrictMode": false // Get deepseek working
+      }
+    }
+  }
+}
