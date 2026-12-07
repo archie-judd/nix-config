@@ -47,6 +47,7 @@
     ../../modules/home-manager/xdg.nix
     ../../modules/home-manager/ssl.nix
     ../../modules/home-manager/handy.nix
+    ../../modules/home-manager/remindme.nix
   ];
 
   home.packages = [
@@ -67,7 +68,7 @@
     pkgs.git-crypt
     pkgs.python3
     pkgs-claude-desktop.claude-desktop
-    pkgs-unstable.obsidian # (needed https://github.com/NixOS/nixpkgs/pull/554467 - https://nixpkgs-tracker.ocfox.me/?pr=554467)
+    pkgs.obsidian # (needed https://github.com/NixOS/nixpkgs/pull/554467 - https://nixpkgs-tracker.ocfox.me/?pr=554467)
     inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.nvim-rtp
   ];
