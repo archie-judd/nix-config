@@ -278,11 +278,11 @@
         "telescope-words": "telescope-words"
       },
       "locked": {
-        "lastModified": 1794139555,
-        "narHash": "sha256-blr59gaPFXQ3V8Mbq0tz4o7A74KqdikS60niQpPcozs=",
+        "lastModified": 1796635413,
+        "narHash": "sha256-AQXEtjFICkN40jajgE488DBpumA+hjVa9ZmDXG21oA4=",
         "owner": "archie-judd",
         "repo": "neovim-config",
-        "rev": "e94773c400a299dfc372e8e952bce171ee5465eb",
+        "rev": "daba02534fb5a4a03d8fcd04caae8912d31d12c0",
         "type": "github"
       },
       "original": {
@@ -490,11 +490,11 @@
     },
     "nixpkgs_7": {
       "locked": {
-        "lastModified": 1796369363,
-        "narHash": "sha256-ZFSdGT2a6iMRkmZY7tVc6Tuxuh2+udijk/COzwU+9Uo=",
+        "lastModified": 1796497007,
+        "narHash": "sha256-OLXAYm7X3o5DT6GcQrD/RzZ5EzR1gPrAja/KVTvVoYI=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "64ac961a07ffd23b52f06ae9f6e6fc84dad7906e",
+        "rev": "3c1b4aef12b6d7161428c0a4caf721a9ebc69277",
         "type": "github"
       },
       "original": {
