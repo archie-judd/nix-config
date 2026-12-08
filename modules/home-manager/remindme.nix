@@ -19,7 +19,7 @@ let
         printf '%s\n' "''${out[-1]}"
       }
 
-      if [ "''${1:-}" = "--cancel" ] || [ "''${1:-}" = "-c" ]; then
+      if [ "''${1:-}" = "--cancel" ] || [ "''${1:-}" = "-c" ] || [ "''${1:-}" = "--list" ] || [ "''${1:-}" = "-l" ]; then
         entries=$(systemctl --user list-timers 'remind-*' --all --output=json |
           jq -r '.[] | [.unit, (.next / 1000000 | floor)] | @tsv' |
           while IFS=$'\t' read -r unit next; do
@@ -28,6 +28,10 @@ let
           done)
         if [ -z "$entries" ]; then
           echo "remindme: no pending reminders" >&2
+          exit 0
+        fi
+        if [ "''${1:-}" = "--list" ] || [ "''${1:-}" = "-l" ]; then
+          cut -f2- <<<"$entries"
           exit 0
         fi
         selected=$(fzf --multi --delimiter=$'\t' --with-nth=2.. --prompt="Cancel: " <<<"$entries" | cut -f1 || true)
