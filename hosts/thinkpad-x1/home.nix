@@ -68,7 +68,8 @@
     pkgs.git-crypt
     pkgs.python3
     pkgs-claude-desktop.claude-desktop
-    pkgs.obsidian # (needed https://github.com/NixOS/nixpkgs/pull/554467 - https://nixpkgs-tracker.ocfox.me/?pr=554467)
+    pkgs.obsidian
+    pkgs.newelle
     inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.nvim-rtp
   ];
