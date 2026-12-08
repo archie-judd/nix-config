@@ -4,7 +4,10 @@
   programs.bash = {
     enable = true;
     enableCompletion = true;
-    historyControl = [ "ignorespace" "erasedups" ];
+    historyControl = [
+      "ignorespace"
+      "erasedups"
+    ];
     historyFileSize = 10000;
     historySize = 10000;
     shellAliases = {
@@ -16,9 +19,13 @@
       EDITOR = "nvim";
       PROMPT_COMMAND = "history -a;history -c;history -r";
     };
-    shellOptions = [ "histappend" "checkwinsize" ];
+    shellOptions = [
+      "histappend"
+      "checkwinsize"
+    ];
     profileExtra = "source ~/.bashrc";
-  } // lib.optionalAttrs pkgs.stdenv.isDarwin {
+  }
+  // lib.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
     initExtra = ''
       eval "$(/opt/homebrew/bin/brew shellenv)" 
       	''; # Add homebrew to path

@@ -3,7 +3,7 @@
 {
   programs.alacritty = {
     enable = true;
-    package = if pkgs.stdenv.isDarwin then null else pkgs.alacritty;
+    package = if pkgs.stdenv.hostPlatform.isDarwin then null else pkgs.alacritty;
     settings = {
       general = {
         import = [ ./catppuccin-mocha.toml ];
@@ -24,12 +24,12 @@
       };
     }
     # Linux-only settings
-    // lib.attrsets.optionalAttrs pkgs.stdenv.isLinux {
+    // lib.attrsets.optionalAttrs pkgs.stdenv.hostPlatform.isLinux {
       font = {
         size = 10;
       };
     } # Mac-only settings:
-    // lib.attrsets.optionalAttrs pkgs.stdenv.isDarwin {
+    // lib.attrsets.optionalAttrs pkgs.stdenv.hostPlatform.isDarwin {
       font = {
         size = 14;
         normal = {

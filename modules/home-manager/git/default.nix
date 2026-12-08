@@ -32,7 +32,7 @@ in
       };
       init.defaultBranch = "main";
       push.default = "nothing";
-      credential.helper = if pkgs.stdenv.isDarwin then "osxkeychain" else "store";
+      credential.helper = if pkgs.stdenv.hostPlatform.isDarwin then "osxkeychain" else "store";
     };
     ignores = [
       "*~"

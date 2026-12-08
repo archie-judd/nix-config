@@ -12,9 +12,13 @@
       "--color='bg+:-1,fg+:-1,fg:#AEACAA,fg+:#FFFBF6'"
     ];
     defaultCommand = null;
-    changeDirWidgetCommand = "fd . --type d";
-    changeDirWidgetOptions = [ "--preview 'tree -C {} | head -200'" ];
-    fileWidgetCommand = "fd --type file --hidden --follow --exclude .git";
+    changeDirWidget = {
+      command = "fd . --type d";
+      options = [ "--preview 'tree -C {} | head -200'" ];
+    };
+    fileWidget = {
+      command = "fd --type file --hidden --follow --exclude .git";
+    };
   };
   home.packages = [ pkgs.tree ];
 }

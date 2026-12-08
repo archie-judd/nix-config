@@ -3,14 +3,14 @@
 
   inputs = {
 
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05";
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
     nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable";
     nixpkgs-claude-desktop.url = "github:minegameYTB/nixpkgs/add/claude-desktop";
 
-    home-manager.url = "github:nix-community/home-manager/release-26.05";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
-    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.05";
+    nix-darwin.url = "github:LnL7/nix-darwin/nix-darwin-26.11";
     nix-darwin.inputs.nixpkgs.follows = "nixpkgs";
 
     sops-nix.url = "github:Mic92/sops-nix/fe7b4228405aeac2ce7192c2049a6e2bc8637082";
@@ -25,8 +25,6 @@
       url = "github:kolide/nix-agent/faddc6b4250ddf6cdc341b999b7b9b162f874c89";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-
-    handy.url = "github:cjpais/Handy?ref=refs/tags/v0.10.0";
 
     pi.url = "github:earendil-works/pi?ref=refs/tags/v1.8.0";
 

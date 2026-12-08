@@ -46,7 +46,6 @@
     ../../modules/home-manager/starship.nix
     ../../modules/home-manager/xdg.nix
     ../../modules/home-manager/ssl.nix
-    ../../modules/home-manager/handy.nix
     ../../modules/home-manager/remindme.nix
   ];
 
@@ -70,6 +69,7 @@
     pkgs-claude-desktop.claude-desktop
     pkgs.obsidian
     pkgs.newelle
+    pkgs.handy
     inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.default
     inputs.neovim-config.packages.${pkgs.stdenv.hostPlatform.system}.nvim-rtp
   ];
