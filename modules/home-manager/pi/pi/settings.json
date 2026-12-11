@@ -1,6 +1,6 @@
 {
   "defaultProvider": "openrouter",
-  "defaultModel": "amazon/ergo-1.0",
+  "defaultModel": "~deepseek/deepseek-flash-latest",
   "hideThinkingBlock": true,
   "treeFilterMode": "user-only",
   "editorPaddingX": 1,
